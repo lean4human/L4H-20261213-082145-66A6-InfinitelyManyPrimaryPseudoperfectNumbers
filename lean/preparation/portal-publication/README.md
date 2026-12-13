@@ -30,9 +30,9 @@ Authors: Paul Erdős, Ronald L. Graham
 
 Location: Section 4, Unit Fractions, printed p. 40, final paragraph, the sentence beginning “Can we have”, scan p. 36
 
-Erdős and Graham printed the question and the example with denominator six. Butske, Jaje and Mayernik introduced the term primary pseudoperfect number and classified the cases with at most eight prime factors. Han Wang verified two further examples and proved a conditional infinitude theorem. Pedro Martins reported a further example in OEIS A054377. Formal Conjectures recorded the open Lean statement and verified a finite lower bound in Lean source.
+Erdős and Graham printed the question and the example with denominator six. Butske, Jaje and Mayernik introduced the term and classified the cases with at most eight prime factors. OEIS credits Pedro Martins with the April 2026 report of a nine-prime example and lists Martins and Han M. Wang together for a ten-prime example from April. Wang’s preprint verifies those examples and proves infinitude under its stated hypothesis. Martins reported a different ten-prime example in September. Formal Conjectures records the open statement and a Lean proof of the finite lower bound of eight.
 
-Previous manuscript commit: `544ba319e5621502db89448046e2406ca33ae029`
+Previous manuscript commit: `ae39ba86c7a3125ed95d592e458682476d7d3851`
 
 ## 中文题名
 
