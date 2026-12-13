@@ -15,15 +15,15 @@
       "state": "preparing",
       "target_digest": "5f087fac9b553e82d84a766a90e956bde60d605a2da5bd5dfb472f167216fd40",
       "source": {
-        "revision": "ae39ba86c7a3125ed95d592e458682476d7d3851",
+        "revision": "cf35a83cc8446448fae0803353545b6c212f923b",
         "path": "README.md",
-        "sha256": "a3bbeb307f6ed91f2c58c8ed753469f9e55b3aedaceff161dde408579131eedc",
+        "sha256": "e18078f62be397333956d5456229a0b75b6320cd523aa3fd4f09acb3dc4a4713",
         "authors": [
           "Paul Erdős",
           "Ronald L. Graham"
         ],
         "locator": "Section 4, Unit Fractions, printed p. 40, final paragraph, the sentence beginning “Can we have”, scan p. 36",
-        "prior_credit": "Erdős and Graham printed the question and the example with denominator six. Butske, Jaje and Mayernik introduced the term primary pseudoperfect number and classified the cases with at most eight prime factors. Han Wang verified two further examples and proved a conditional infinitude theorem. Pedro Martins reported a further example in OEIS A054377. Formal Conjectures recorded the open Lean statement and verified a finite lower bound in Lean source."
+        "prior_credit": "Erdős and Graham printed the question and the example with denominator six. Butske, Jaje and Mayernik introduced the term and classified the cases with at most eight prime factors. OEIS credits Pedro Martins with the April 2026 report of a nine-prime example and lists Martins and Han M. Wang together for a ten-prime example from April. Wang’s preprint verifies those examples and proves infinitude under its stated hypothesis. Martins reported a different ten-prime example in September. Formal Conjectures records the open statement and a Lean proof of the finite lower bound of eight."
       },
       "reading": {
         "en": {
