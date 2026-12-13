@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Are there infinitely many solution pairs consisting of an integer $m$ and a finite list of distinct primes $p_1<\\cdots<p_k$ such that",
+      "id": "infinitely-many-solution-pairs",
+      "lean_fragment": "Set.Infinite {x : ℕ × Finset ℕ |",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "有限列互异素数 $p_1<\\cdots<p_k$",
+      "id": "distinct-prime-denominators",
+      "lean_fragment": "x.2.Nonempty ∧ (∀ p ∈ x.2, Nat.Prime p)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The length $k$ is a positive integer and may vary.",
+      "id": "positive-variable-length",
+      "lean_fragment": "x.2.Nonempty",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "分母 $m$ 是满足 $m\\ge 2$ 的整数。",
+      "id": "integer-denominator",
+      "lean_fragment": "2 ≤ x.1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\frac{1}{p_1}+\\cdots+\\frac{1}{p_k}+\\frac{1}{m}=1.$$",
+      "id": "exact-rational-identity",
+      "lean_fragment": "x.2.sum (fun p : ℕ => (1 : ℚ) / (p : ℚ)) = 1 - (1 : ℚ) / (x.1 : ℚ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The integers $m$ occurring in these solutions are called primary pseudoperfect numbers.",
+      "id": "primary-pseudoperfect-numbers",
+      "lean_fragment": "Set.Infinite {x : ℕ × Finset ℕ |\n  2 ≤ x.1 ∧ x.2.Nonempty ∧ (∀ p ∈ x.2, Nat.Prime p) ∧\n    x.2.sum (fun p : ℕ => (1 : ℚ) / (p : ℚ)) = 1 - (1 : ℚ) / (x.1 : ℚ)}",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-cf35a83cc8446448fae0803353545b6c212f923b",
+  "reading": {
+    "en": {
+      "contribution": "The Lean proposition counts pairs consisting of a denominator and a finite prime set with the stipulated exact rational identity. Each valid denominator is the product of the primes and recovers the prime set by unique factorization. Infinitude of these pairs therefore answers the question about primary pseudoperfect numbers.",
+      "credit": "Paul Erdős and Ronald L. Graham posed the question in 1980 and gave the example with denominator six. William Butske, Lynda M. Jaje and Daniel R. Mayernik named primary pseudoperfect numbers and classified those with up to eight prime factors. OEIS credits Pedro Martins with the April 2026 report of a nine-prime example and records Martins and Han M. Wang jointly for a ten-prime example from April. Wang's preprint verifies both examples and proves infinitude under its five-splitting hypothesis. Martins reported another ten-prime example in September. The Formal Conjectures Authors formalized the question and proved a finite lower bound of eight in Lean.",
+      "motivation": "When the reciprocals of distinct primes add up to less than one, their deficit is sometimes the reciprocal of a positive integer. Erdős and Graham asked whether this happens for infinitely many sets of primes.",
+      "statement": "Are there infinitely many solution pairs consisting of an integer $m$ and a finite list of distinct primes $p_1<\\cdots<p_k$ such that\n\n$$\\frac{1}{p_1}+\\cdots+\\frac{1}{p_k}+\\frac{1}{m}=1.$$\n\nThe integers $m$ occurring in these solutions are called primary pseudoperfect numbers.",
+      "title": "Are there infinitely many primary pseudoperfect numbers?"
+    },
+    "zh": {
+      "contribution": "Lean 命题考察由一个分母和一个有限素数集组成的解对，以精确有理数等式定义有效解。每个有效分母都等于所选素数的乘积，素因数分解的唯一性又确定了对应的素数集。解对是否有无穷多组因此等价于主伪完全数是否有无穷多个。",
+      "credit": "Paul Erdős 与 Ronald L. Graham 于 1980 年刊出这一问题，并给出分母为六的实例。William Butske、Lynda M. Jaje 和 Daniel R. Mayernik 为主伪完全数定名，分类了至多含八个素因数的情形。OEIS 将 2026 年四月报告的九素因数实例归功于 Pedro Martins，并为四月的十素因数实例并列署名 Martins 和 Han M. Wang。Wang 的预印本验证了两个实例，并在五分裂假设下证明无穷性。Martins 于九月报告了另一十素因数实例。Formal Conjectures 作者群形式化了无穷性问题，并在 Lean 源码中证明至少存在八例。",
+      "motivation": "有限个互异素数的倒数之和小于一时，差值有时恰好等于某个正整数的倒数。Erdős 与 Graham 问，满足这一条件的素数集是否有无穷多个。",
+      "statement": "由整数 $m$ 与有限列互异素数 $p_1<\\cdots<p_k$ 组成的解是否有无穷多组，使得\n\n$$\\frac{1}{p_1}+\\cdots+\\frac{1}{p_k}+\\frac{1}{m}=1.$$\n\n出现在这些解中的整数 $m$ 称为主伪完全数。",
+      "title": "主伪完全数有无穷多个吗？"
+    }
+  },
+  "repository": "lean4human/L4H-20261213-082145-66A6-InfinitelyManyPrimaryPseudoperfectNumbers",
+  "review_scope": {
+    "boundary_cases": "m = 0 时纸面单位分数无定义，m = 1 与正素数倒数和矛盾。空集在 m ≥ 2 时无法使等式成立。单元素集合 {2} 与 m = 2 可以取到，恰好检验题面没有要求 m 与任一素数分母相异。",
+    "correspondence": {
+      "conclusion": "命题断言在所有合格的分母与素数集之中有无穷多个不同的解对。每一分母唯一确定该有限集，故等价于有无穷多个主伪完全数。",
+      "correspondence": "有序列排序后与 Finset 双向对应。自然数分量配合下界表示整数域中的 m ≥ 2。把正的 1/m 移到右边，便得到 Lean 在 ℚ 中逐项求和的等式。该谓词与冻结上游的 erdos313Solutions 逐项对应。",
+      "definitions": "单位分数的分母为正整数。严格递增的素数列与素数有限集相互唯一确定。主伪完全数采用 m > 1 且 1/m + Σ_{p∣m} 1/p = 1 的通常定义，p 遍历 m 的素因数。https://arxiv.org/html/1812.06566v1#S2.p2.2",
+      "hypotheses": "长度可取任意正整数，所列分母两两不同且各为正素数。单位分数语境给出正整数 m，非空素数倒数和严格为正，故 m 至少为二。单素数情形允许 m 与该素数相等。",
+      "reviewer": "site-review-kN1KLdzBdVe4wGIg4wTqqlOCCdf8tJmNBoAFsDQL5BA",
+      "scope": "审核范围是原书这一道无穷性问句。邻近的最小公倍数分母方程、固定九个素因数的唯一性、奇数解以及固定端口的无穷性各有自己的数学条件。",
+      "source_statement": "Erdős 与 Graham 合著原书第 4 节印刷第 40 页末段。原文以 “Can we have” 起问，公式转写为 1/q₁ + ⋯ + 1/qₜ + 1/m = 1，紧接 “infinitely often where q₁, ..., qₜ are distinct primes”，随后给出 1/2 + 1/3 + 1/6 = 1。https://mathweb.ucsd.edu/~ronspubs/80_11_number_theory.pdf#page=36"
+    },
+    "dependencies": "冻结目标直接导入 Mathlib，使用 Set.Infinite、Finset、Nat.Prime 和 ℚ。本文按原文与固定 Lean 字节作数学对应审核。KaTeX 0.19.1 以严格模式渲染冻结稿的中英文题面与假设，每种语言四个题面公式和三个假设公式均成功。固定上游供比较。https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjectures/ErdosProblems/313.lean#L37-L102",
+    "domains": "第一分量是 m ≥ 2 的自然数，等价于题面区间内的整数。第二分量是 ℕ 上的 Finset，成员受 Nat.Prime 限制。运算时将分母嵌入 ℚ，分数为精确有理数。",
+    "nonvacuity": "原书的 (6,{2,3}) 满足 1/2 + 1/3 + 1/6 = 1。独立复核了 11 个互异的已知分母，逐个检查素因数、积与整数恒等式 1 + Σ m/p = m。任意有限个见证只给出解数下界。",
+    "preparer": "site-publication-cf35a83cc8446448fae0803353545b6c212f923b",
+    "reviewer": "site-review-kN1KLdzBdVe4wGIg4wTqqlOCCdf8tJmNBoAFsDQL5BA",
+    "source_sha256": "e18078f62be397333956d5456229a0b75b6320cd523aa3fd4f09acb3dc4a4713",
+    "target_digest": "5f087fac9b553e82d84a766a90e956bde60d605a2da5bd5dfb472f167216fd40"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős",
+      "Ronald L. Graham"
+    ],
+    "locator": "Section 4, Unit Fractions, printed p. 40, final paragraph, the sentence beginning “Can we have”, scan p. 36",
+    "path": "README.md",
+    "prior_credit": "Erdős and Graham printed the question and the example with denominator six. Butske, Jaje and Mayernik introduced the term and classified the cases with at most eight prime factors. OEIS credits Pedro Martins with the April 2026 report of a nine-prime example and lists Martins and Han M. Wang together for a ten-prime example from April. Wang’s preprint verifies those examples and proves infinitude under its stated hypothesis. Martins reported a different ten-prime example in September. Formal Conjectures records the open statement and a Lean proof of the finite lower bound of eight.",
+    "revision": "cf35a83cc8446448fae0803353545b6c212f923b",
+    "sha256": "e18078f62be397333956d5456229a0b75b6320cd523aa3fd4f09acb3dc4a4713"
+  },
+  "source_digest": "e18078f62be397333956d5456229a0b75b6320cd523aa3fd4f09acb3dc4a4713",
+  "sources": {
+    "README.md": {
+      "sha256": "e18078f62be397333956d5456229a0b75b6320cd523aa3fd4f09acb3dc4a4713"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\nSet.Infinite {x : ℕ × Finset ℕ |\n  2 ≤ x.1 ∧ x.2.Nonempty ∧ (∀ p ∈ x.2, Nat.Prime p) ∧\n    x.2.sum (fun p : ℕ => (1 : ℚ) / (p : ℚ)) = 1 - (1 : ℚ) / (x.1 : ℚ)}\n)\n",
+    "state": "preparing",
+    "target_digest": "5f087fac9b553e82d84a766a90e956bde60d605a2da5bd5dfb472f167216fd40"
+  },
+  "target_id": "proposition"
+}
