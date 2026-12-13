@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "(6,{2,3}) 与 (6,{3,2}) 写的是同一个元素，尽管两个书写顺序不同。因此排列方式不会影响待判定的基数。",
+      "clause": "infinitely-many-solution-pairs",
+      "conclusion": "要证明的是满足全部条件的解对有无穷多个。其否定回答原书的同一个是非问句，并蕴含这一解集有限。",
+      "definitions": "一个解的类型是 ℕ × Finset ℕ。两个解对相同恰当两者的分母相同且包含完全相同的素数。",
+      "dependencies": "Set.Infinite 作用于具有全部条件的外延集合。要把解对无穷性转写为分母无穷性，还需素数乘积公式和唯一分解。",
+      "hypotheses": "进入该集合的每个元素都必须满足分母下界、集合非空、成员素性和单位分数恒等式四项合取条件。",
+      "nonvacuity": "原书给出分母 6 的解，分母 2 和 42 也各有显式见证。这些分母不同，确实生成不同的集合成员。",
+      "quantifiers": "Set.Infinite 对整个解集施加无穷性，m 和有限素数集都随解对变化。枚举顺序不会使同一个解获得多个计数。",
+      "scope_and_credit": "“infinitely often” 来自 Erdős 与 Graham 原书末段。Wang 定理 19.5 只有在假设 19.2 下给出无穷性。https://mathweb.ucsd.edu/~ronspubs/80_11_number_theory.pdf#page=36 https://arxiv.org/html/2605.21518v1#S19.Thmtheorem5",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "集合 {2,3} 允许，而试图把 2 写两次不能编码为两个独立的项。含 0、1 或 4 的集合分别在成员素性处失败。",
+      "clause": "distinct-prime-denominators",
+      "conclusion": "每一组不同素数都得到一个与其递增写法等价的有限集。求和与列举顺序无关，所以这一表示保留每一组合法分母。",
+      "definitions": "Nat.Prime 检验正自然数的通常素性。Finset 按元素定义有限集，每个数仅能出现一次，唯一的递增排序对应题面素数列。",
+      "dependencies": "从递增列取元素集合，并将集合按自然数顺序排序，构成逆映射。有限有理求和在该映射下保持不变。",
+      "hypotheses": "两个相同的素数不能贡献两个求和项。集合之外的自然数不受素性条件约束，也不参与这一组解的等式。",
+      "nonvacuity": "{2,3} 是有限且每个元素为素数，m = 6 时能满足等式，因而有限集与成员限制可以同时满足。",
+      "quantifiers": "成员约束对属于当前有限集的每个 p 分别成立。选集范围覆盖任何有限素数集合，未指定必须出现的素数。",
+      "scope_and_credit": "互异性是原书明文条件。Bloom 的题面用严格递增列重述，固定 Formal Conjectures 将素数列表示为 Finset。https://mathweb.ucsd.edu/~ronspubs/80_11_number_theory.pdf#page=36 https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjectures/ErdosProblems/313.lean#L32-L46",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "k = 1 时，乘积关系给出 m = p₁，等式变成 2/p₁ = 1，得到 p₁ = m = 2。k = 0 没有合法解。",
+      "clause": "positive-variable-length",
+      "conclusion": "一个给定有限集有确定长度，解集允许长度随其元素集变化。这保留了原问对全部有限长度的范围。",
+      "definitions": "在有序列里 k 是最后一个索引。在有限集表示里 k 等于 Finset.card，正长度准确对应 Nonempty。",
+      "dependencies": "有限性由 Finset 本身提供，长度不需要单独编码。Nonempty 排除了零长度，成员素性与等式仍由各自的合取项约束。",
+      "hypotheses": "原书从 q₁ 开始列举素数，给出至少一项。等价地，在 m ≥ 2 下，空集的倒数和为零，故无法满足等式。",
+      "nonvacuity": "分母 2 的解长为一，原书分母 6 的解长为二，分母 42 的解长为三。变量长度在同一个解集中确实取到不同值。",
+      "quantifiers": "k 是每一个解的素数个数。先选择任何正的有限长度及对应集合，再判断等式，外层无穷性覆盖所有长度。",
+      "scope_and_credit": "Butske、Jaje 和 Mayernik 的有限分类覆盖一至八个素因数。原书的无穷性问题允许任意正长度。https://doi.org/10.1090/S0025-5718-99-01088-1",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "零分母被下界排除，也不依赖 Lean 对除零的总化定义。m = 2 可以与唯一的素数分母相同。负分母超出这里的单位分数语境。",
+      "clause": "integer-denominator",
+      "conclusion": "自然数类型和下界精确保留合格的整数分母。整除论证进一步给出 m 等于该组素数的乘积，无需额外假设。",
+      "definitions": "满足 m ≥ 2 的自然数与满足同一下界的整数按自然嵌入一一对应。在等式中将其嵌入 ℚ 后才取倒数。",
+      "dependencies": "Nat.Prime 给出 p ≥ 2，自然数下界给出 m ≥ 2，两种数在 ℚ 内均非零。这样可以移项、通分与消去乘积。",
+      "hypotheses": "原书单位分数语境给出正整数分母。非空素数和严格为正，而 m = 1 将使最后一项单独取到 1，故推出 m ≥ 2。",
+      "nonvacuity": "m = 6 符合下界，且其素因数 2、3 给出原书的解。m = 2 也能达到边界，因此下界取值并非空设。",
+      "quantifiers": "m 是每一对解的第一分量，取遍所有至少为二的整数。原问未指定某个固定 m，也不单独要求 m 为合数。",
+      "scope_and_credit": "Bloom 的重述直接写出 m ≥ 2。Wang 命题 2.1 以正整数 m 表述，并由互异素性推出乘积公式。https://www.erdosproblems.com/313 https://arxiv.org/html/2605.21518v1#S2.Thmtheorem1",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "例如 m = 6 且集合为 {2,3} 时，左边为 5/6，右边也为 5/6。空集左边为零，而合法 m 的右边严格为正。",
+      "clause": "exact-rational-identity",
+      "conclusion": "在等式两边同加 1/m 后，Lean 的式子与原书的一组单位分数之和等于 1 完全等价，保持等号方向。",
+      "definitions": "每项用有理数 1 除以自然数分母在 ℚ 中的像。Finset.sum 将所有这些分数相加，右端是 1 减去同样定义的 1/m。",
+      "dependencies": "移项使用 ℚ 的加法群法则。把算式乘以 m 或素数乘积使用非零分母条件，并保持精确相等。",
+      "hypotheses": "p 为素数且 m ≥ 2，使两个倒数来源都有非零分母。全体素数互异，所以共同分母可以选各素数的乘积。",
+      "nonvacuity": "取 m = 42 与 {2,3,7}，乘以 42 后得到 21 + 14 + 6 + 1 = 42，展示了同一等式的另一项精确见证。",
+      "quantifiers": "每一个解对都须满足同一个有理数等式，求和对当前有限集中的全部素数逐个取一次，不对外部素数求和。",
+      "scope_and_credit": "原书将最后一个倒数放在左边。Bloom 与固定 Lean 上游使用移项后的形式。https://mathweb.ucsd.edu/~ronspubs/80_11_number_theory.pdf#page=36 https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjectures/ErdosProblems/313.lean#L32-L46",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "m = 2 的唯一分解给出 {2}，虽然 m 与这个素数相等，仍在定义内。任何含有重复素因数的 m 都无法等于一个互异素数集合的乘积。",
+      "clause": "primary-pseudoperfect-numbers",
+      "conclusion": "模每个 p 有 A ≡ P/p ≠ 0，故 p∣m。由 P∣m 和 m∣P 得 m = P。反过来取主伪完全数的全体素因数，得到唯一的解对。",
+      "definitions": "通常的主伪完全数是 m > 1 且 1/m 加上所有不同素因数的倒数等于一的整数。该等式也推出 m 平方自由。",
+      "dependencies": "证明使用欧几里得引理、互异素数两两互素、自然数正因数的双向整除反对称性及唯一分解。反向使用标准定义的有理数恒等式。",
+      "hypotheses": "令 P = ∏p、A = Σ P/p，使用有限集非空、素数互异以及 m > 0。清分母得到 m(P − A) = P。",
+      "nonvacuity": "6 = 2·3 与 42 = 2·3·7 具有不同素因数分解，并各自满足主伪完全数定义，对应两个不同解对。",
+      "quantifiers": "题名数的是所有可出现的整数 m。对每个符合定义的 m，恰有一个关联解对，故两个无穷性量词跨一一对应保持。",
+      "scope_and_credit": "主伪完全数的命名归功于 Butske、Jaje 和 Mayernik。Wang 命题 2.1 写出归约，Erdős 与 Graham 的原书给出无穷性提问。https://doi.org/10.1090/S0025-5718-99-01088-1 https://arxiv.org/html/2605.21518v1#S2.Thmtheorem1",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "90f7708a44d041753d1ce08465b8a6bbaab244d33e273289bb15a1ad3d81d72b",
+  "repository": "lean4human/L4H-20261213-082145-66A6-InfinitelyManyPrimaryPseudoperfectNumbers",
+  "reviewer_operation": "site-review-kN1KLdzBdVe4wGIg4wTqqlOCCdf8tJmNBoAFsDQL5BA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "原书《组合数论中的新旧问题与结果》第 4 节印刷第 40 页（扫描第 36 页）的 “Can we have” 问句，以分母 6 为例，问互异素数倒数加一个单位分数等于一的情形是否无穷多。该段随后转到一个最小公倍数分母等式。本题保留前一个问句的全部范围。严格递增排序将原文的正长度互异素数列与非空有限素数集一一对应。正的素数倒数和排除单位分数分母等于一。移项后得到 Lean 中的精确有理数等式。对每个解，清分母与模各素数计算推出 m 等于所列素数的乘积。唯一素因数分解给出主伪完全数到解对的逆映射。https://mathweb.ucsd.edu/~ronspubs/80_11_number_theory.pdf#page=36 https://arxiv.org/html/2605.21518v1#S2.Thmtheorem1\n\n同一题号 L4H-20261213-082145-66A6-InfinitelyManyPrimaryPseudoperfectNumbers 上，当前管理详情与补正请求中的引文、既有成果归功和作者字段一致。中英文题名、题面、假设、来源逐字段匹配冻结 README。KaTeX 0.19.1 严格渲染通过共 14 项，每种语言有四项题面公式和三项假设公式。冻结 Lean 的 SHA-256 与当前审核坐标及更正输入一致，目标文件也与前版逐字节相同。\n\n上一轮的 Bloom 日期纠正已落实。第 313 题作为普通背景使用，移除了缺少对应原件的 asOf 和 open-as-of，双语定位均指向题面和 1980 年合著专著第 40 页。保留的两个开放状态日期分别由 Sondow 与 MacMillan 第 2 节无穷性讨论及 Wang 定理 19.5 和第 20 节核实。Wang 的五分裂素点假设仍是其无穷性结论的前提。已核文献对本问题的无条件无穷性仍给出开放状态。https://www.erdosproblems.com/313 https://arxiv.org/html/1812.06566v1#S2.p2.2 https://arxiv.org/html/2605.21518v1#S20\n\n上一轮的实例归功纠正已落实。新版双语 OEIS 定位与冻结归功段分清三条记录。版本 209 将 2026 年 4 月 13 日九素因数实例 5998279018951962402 的报告归功于 Pedro Martins，同日的 35979351189199316534587473905773572006 并列记录 Martins 与 Han M. Wang。Wang 后来的预印本以定理 9.1、11.1 验证上述两数。9 月 27 日 Martins 报告的 2318487344461212044808266715505249967391337588451045543300838 是另一十素因数实例。此前逐一核实这三个分母和一至八素因数的八个分母均满足相应整数恒等式，共 11 个不同实例。https://oeis.org/A054377/internal?v=209 https://arxiv.org/html/2605.21518v1#S9.Thmtheorem1 https://arxiv.org/html/2605.21518v1#S11.Thmtheorem1\n\n上一轮的原始分类书目已补齐。新增 Butske、Jaje 和 Mayernik 的双语引文可由 DOI 唯一定位，数学公式题名以文字描述呈现。卷期页码对应 Mathematics of Computation 69 卷第 229 期（2000），407–420 页。有限分类由出版者摘要核实，术语归功由 Sondow 与 MacMillan 定义 1 交叉核实。https://doi.org/10.1090/S0025-5718-99-01088-1 https://api.crossref.org/works/10.1090/S0025-5718-99-01088-1 https://arxiv.org/html/1812.06566v1#S2.p2.2\n\n上一轮的 Lean 引文行段纠正已落实。固定上游链接延伸到 L102，覆盖 L37 的解对定义、两个以 sorry 结束的开放无穷性声明以及 L76–L102 至少八例的源码证明。中英文定位都区分开放命题与有限下界。有限分类、实例和 Lean 有限下界均为背景，原书提问保留 open-question 分类。本次为来源及表述审核，依据 Lean 源码做静态对照。https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjectures/ErdosProblems/313.lean#L37-L102",
+  "source_digest": "e18078f62be397333956d5456229a0b75b6320cd523aa3fd4f09acb3dc4a4713",
+  "target_id": "proposition"
+}
